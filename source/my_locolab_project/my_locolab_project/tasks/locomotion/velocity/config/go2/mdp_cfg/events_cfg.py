@@ -154,9 +154,9 @@ class EventCfg:
             # 水平随机方向，大小范围单位为 N；建议从较小值开始。
             "force_magnitude_range": (40.0, 60.0),
             # 每次施力时，为各环境独立采样持续时间（秒）；也支持固定数值。
-            "pulse_duration_s": (0.5, 1.5),
+            "pulse_duration_s": (1, 2),
             # 每次推力结束后，等待 5--10 秒再施加下一次。
-            "wait_range_s": (5, 10),
+            "wait_range_s": (4, 6),
             # False: x/y 相对机器人 base 坐标系；True: 相对世界坐标系。
             "is_global": False,
         },

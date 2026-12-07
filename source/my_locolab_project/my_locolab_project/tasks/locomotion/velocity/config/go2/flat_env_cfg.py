@@ -27,13 +27,13 @@ from locolab.utils.terrains import TerrainImporterCfg
 ##
 from locolab.tasks.manager_based.locomotion.velocity.config.unitree_go2.mdp_cfg import (  # isort: skip
     ActionsCfg,
-    PrivObsCfg,
     PropObsCfg,
     FlatTerminationsCfg,
     FLAT_CONTACT_SENSOR_LINK_NAMES,
 )
 from my_locolab_project.tasks.locomotion.velocity.config.go2.mdp_cfg import (
     CommandsCfg,
+    PrivObsCfg,
     FlatRewardsCfg,
     EventCfg,
     FlatCurriculumsCfg,
@@ -53,7 +53,7 @@ class Go2FlatObservationsCfg:
     policy: PropObsCfg = PropObsCfg()
     critic: PrivObsCfg = PrivObsCfg().replace(height_scan=None)
 
-    policy.history_length = 5
+    policy.history_length = 15
 
 
 ##

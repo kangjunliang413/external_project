@@ -33,3 +33,7 @@ videos/
 .vscode/
 .idea/
 .DS_Store
+
+
+# Local AI agent rules
+AGENTS.md

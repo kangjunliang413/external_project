@@ -33,11 +33,11 @@ class FlatRewardsCfg:
     # )
     track_lin_vel_xy_apply_force_exp = RewTerm(
         func=my_mdp.track_lin_vel_xy_apply_force_exp,
-        weight=1.65,
+        weight=1.4,
         params={
             "command_name": "base_velocity",
             "std": math.sqrt(0.25),
-            "force_offset_gain": 0.008,  # m/s per N; 40-70 N produces a 0.32-0.56 m/s offset.
+            "force_offset_gain": 0.01,  # m/s per N; 40-70 N produces a 0.32-0.56 m/s offset.
             "force_event_name": "horizontal_force_pulse",
         },
     )

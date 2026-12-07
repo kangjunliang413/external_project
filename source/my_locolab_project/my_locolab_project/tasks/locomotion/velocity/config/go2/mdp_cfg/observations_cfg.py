@@ -13,6 +13,7 @@ from isaaclab.utils import configclass
 from isaaclab.utils.noise import UniformNoiseCfg as Unoise
 
 import locolab.tasks.manager_based.locomotion.velocity.mdp as mdp
+import my_locolab_project.tasks.locomotion.velocity.mdp as my_mdp
 from locolab.tasks.manager_based.locomotion.velocity.mdp import symmetry
 from locolab.utils.symmetry import SymmetricObservationTermCfg as SymmObsTerm
 
@@ -138,6 +139,12 @@ class PrivObsCfg(ObsGroup):
         func=mdp.feet_contact_flag,
         params={"sensor_cfg": SceneEntityCfg("contact_forces", body_names=".*_foot")},
         symmetry_transform=symmetry.body_scalar,
+    )
+    applied_external_force_b = SymmObsTerm(
+        func=my_mdp.applied_external_force_b,
+        params={"force_event_name": "horizontal_force_pulse"},
+        clip=(-100.0, 100.0),
+        symmetry_transform=symmetry.polar_vector,
     )
     #  feet_height = SymmObsTerm(
     #      func=mdp.feet_height,
