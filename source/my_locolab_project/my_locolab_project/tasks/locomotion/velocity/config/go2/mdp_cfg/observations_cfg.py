@@ -143,6 +143,7 @@ class PrivObsCfg(ObsGroup):
     applied_external_force_b = SymmObsTerm(
         func=my_mdp.applied_external_force_b,
         params={"force_event_name": "horizontal_force_pulse"},
+        scale=0.02,
         clip=(-100.0, 100.0),
         symmetry_transform=symmetry.polar_vector,
     )

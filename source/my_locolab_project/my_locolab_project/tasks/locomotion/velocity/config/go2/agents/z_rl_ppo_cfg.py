@@ -116,7 +116,7 @@ class Go2RoughEncoderEstimationPPORunnerCfg(Go2RoughPPOBaseRunnerCfg):
         encoder_latent_dim=64,
         encoder_hidden_dims=[256, 128],
         encoder_activation="elu",
-        append_last_obs=False,
+        append_last_obs=True,
     )
     critic = ZRlMLPModelCfg(
         hidden_dims=[512, 256, 128],
@@ -139,7 +139,7 @@ class Go2RoughEncoderEstimationPPORunnerCfg(Go2RoughPPOBaseRunnerCfg):
         desired_kl=0.01,
         estimation_loss_coef=1.0,
         target_obs_group_name="critic",
-        target_obs_term_names=["base_lin_vel"],
+        target_obs_term_names=["base_lin_vel", "applied_external_force_b"],
     )
 
 
