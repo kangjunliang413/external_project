@@ -156,7 +156,7 @@ class EventCfg:
             # 每次施力时，为各环境独立采样持续时间（秒）；也支持固定数值。
             "pulse_duration_s": (1, 2),
             # 每次推力结束后，等待 5--10 秒再施加下一次。
-            "wait_range_s": (4, 6),
+            "wait_range_s": (3, 5),
             # False: x/y 相对机器人 base 坐标系；True: 相对世界坐标系。
             "is_global": False,
         },

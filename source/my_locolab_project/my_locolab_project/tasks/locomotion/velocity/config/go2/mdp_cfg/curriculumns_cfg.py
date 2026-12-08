@@ -23,10 +23,10 @@ class FlatCurriculumsCfg:
             "event_term_name": "horizontal_force_pulse",
             # 每项为 (持续 iteration 数, 力范围 N)，超过总时长后保持最后一档。
             "stages": (
-                (500, (10.0, 20.0)),
-                (500, (20.0, 40.0)),
-                (500, (40.0, 60.0)),
-                (500, (60.0, 80.0)),
+                (400, (10.0, 20.0)),
+                (400, (10.0, 40.0)),
+                (400, (10.0, 60.0)),
+                (800, (10.0, 80.0)),
             ),
             # 与 runner.num_steps_per_env 保持一致；恢复训练时设置起始 iteration。
             "num_steps_per_iteration": 24,
