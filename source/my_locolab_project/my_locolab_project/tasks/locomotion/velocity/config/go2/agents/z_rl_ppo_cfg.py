@@ -172,5 +172,14 @@ class Go2FlatRNNPPORunnerCfg(Go2RoughRNNPPORunnerCfg):
 
 @configclass
 class Go2FlatEncoderEstimationPPORunnerCfg(Go2RoughEncoderEstimationPPORunnerCfg):
-    max_iterations = 2000
+    max_iterations = 2000  # 原为 2000，顺便拉长一点让它充分平台化
     experiment_name = "go2_flat_encoder_estimation"
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.algorithm.symmetry_augmentation = True
+        self.algorithm.symmetry_cfg = ZRlSymmetryCfg(
+            use_mirror_loss=False,
+            log_mirror_loss=True,
+            mirror_loss_log_interval=100,
+        )

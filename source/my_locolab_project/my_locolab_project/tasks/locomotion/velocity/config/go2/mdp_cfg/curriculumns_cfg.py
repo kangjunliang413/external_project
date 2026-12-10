@@ -26,7 +26,7 @@ class FlatCurriculumsCfg:
                 (400, (10.0, 20.0)),
                 (400, (10.0, 40.0)),
                 (400, (10.0, 60.0)),
-                (800, (10.0, 80.0)),
+                (800, (10.0, 70.0)),
             ),
             # 与 runner.num_steps_per_env 保持一致；恢复训练时设置起始 iteration。
             "num_steps_per_iteration": 24,

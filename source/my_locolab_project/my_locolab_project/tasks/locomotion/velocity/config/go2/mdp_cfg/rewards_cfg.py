@@ -36,8 +36,8 @@ class FlatRewardsCfg:
         weight=1.6,
         params={
             "command_name": "base_velocity",
-            "std": math.sqrt(0.2),
-            "force_offset_gain": 0.02,  
+            "std": math.sqrt(0.25),
+            "force_offset_gain": 0.015,  
             "force_event_name": "horizontal_force_pulse",
         },
     )
@@ -90,14 +90,14 @@ class FlatRewardsCfg:
     action_smoothness_l2 = RewTerm(func=mdp.action_smoothness_l2, weight=-0.01)
 
     # -- collision --
-    #  undesired_contacts = RewTerm(
-    #      func=mdp.undesired_contacts,
-    #      weight=-1.0,
-    #      params={
-    #          "sensor_cfg": SceneEntityCfg("contact_forces", body_names=UNDESIRED_CONTACT_LINK_NAMES),
-    #          "threshold": 1.0,
-    #      },
-    #  )
+    undesired_contacts = RewTerm(
+        func=mdp.undesired_contacts,
+        weight=-1.0,
+        params={
+            "sensor_cfg": SceneEntityCfg("contact_forces", body_names=UNDESIRED_CONTACT_LINK_NAMES),
+            "threshold": 1.0,
+        },
+     )
     # -- feet --
     feet_air_time = RewTerm(
         func=mdp.feet_air_time,
